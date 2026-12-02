@@ -128,8 +128,14 @@ rect(s, -1.5, 5.2, 4, 4, RGBColor(0x3B, 0x2A, 0x10), None, MSO_SHAPE.OVAL)
 text(s, 0.75, 0.6, 8, 0.4, "THE FORGE 2026  ·  ROUND 1  ·  OPEN INNOVATION IN CYBERSECURITY", 13, GOLD, True)
 text(s, 0.75, 1.35, 7.6, 1.2, "APK Kavach", 66, WHITE, True)
 text(s, 0.75, 2.55, 7.4, 1.4, "Know what an APK will do before you install it.", 30, RGBColor(0xD6, 0xEC, 0xE8), False, line=1.05)
-text(s, 0.75, 4.0, 7.2, 1.3, ["Checks WhatsApp-shared Android app files without installing them, explains the risk in English, हिंदी and मराठी, and helps warn the sender, family and 1930."],
+text(s, 0.75, 3.8, 7.2, 1.1, ["Checks WhatsApp-shared Android app files without installing them, explains the risk in English, हिंदी and मराठी, and helps warn the sender, family and 1930."],
      18, RGBColor(0xBF, 0xE0, 0xDA), font=FH)
+x = 0.75
+for c_ in ("Never installs the file", "Rules + trained model", "Family alerts", "1930 evidence"):
+    w = 0.28 + 0.083 * len(c_)
+    rect(s, x, 4.92, w, 0.4, None, RGBColor(0xF0, 0xA5, 0x30), rad=0.5, lw=1.25)
+    text(s, x, 4.96, w, 0.33, c_, 11, GOLD, True, PP_ALIGN.CENTER)
+    x += w + 0.12
 rect(s, 0.75, 5.55, 6.9, 1.15, RGBColor(0x13, 0x3D, 0x3C), RGBColor(0x2A, 0x5E, 0x58), rad=0.12)
 text(s, 1.0, 5.68, 6.6, 0.4, "Team Caffeinated Compilers", 20, WHITE, True)
 text(s, 1.0, 6.1, 6.6, 0.5, "Thakur College of Engineering and Technology, Mumbai", 15, RGBColor(0xBF, 0xE0, 0xDA))
@@ -212,26 +218,50 @@ for i, (h, b) in enumerate(feats):
     card(s, 0.6 + c * 4.1, 4.55 + r * 1.2, 3.9, 1.08, h, b, CARD, LINE, 16.5, 13, accent=TEAL if r == 0 else GOLD)
 
 # ---------------------------------------------------------------- 5 architecture
-s = slide("Architecture", "How it works")
-pic(s, ROOT / "docs" / "architecture.png", 1.95, 1.6, h=5.2)
+s = slide("Architecture: from a WhatsApp file to a clear answer", "How it works")
+pic(s, ROOT / "docs" / "architecture.png", 0.6, 1.6, h=4.5)
+rect(s, 8.85, 1.56, 3.9, 4.58, DEEP, None, rad=0.05)
+text(s, 9.1, 1.72, 3.5, 0.4, "ONE SCAN, FIVE STEPS", 12.5, GOLD, True)
+flow = [("Share or upload", "WhatsApp Share menu or upload"), ("Parse, never run", "manifest · DEX · certificates"),
+        ("Score", "rules × 0.75  +  model × 25"), ("Explain", "EN · हिं · मरा, read aloud"), ("Act", "sender · family · 1930 · campaign")]
+for i, (h, b) in enumerate(flow):
+    y = 2.15 + i * 0.78
+    rect(s, 9.1, y + 0.05, 0.42, 0.42, GOLD, None, MSO_SHAPE.OVAL)
+    text(s, 9.1, y + 0.07, 0.42, 0.4, str(i + 1), 15, DEEP, True, PP_ALIGN.CENTER)
+    text(s, 9.68, y, 2.95, 0.35, h, 15.5, WHITE, True)
+    text(s, 9.68, y + 0.33, 2.95, 0.4, b, 11.5, RGBColor(0xBF, 0xE0, 0xDA), font=FH)
+chips = ["Python 3.12", "FastAPI", "scikit-learn", "cryptography", "SQLite", "HTML · CSS · JS", "PWA share target", "Playwright tests"]
+x = 0.6
+for c_ in chips:
+    w = (12.15 - 0.12 * (len(chips) - 1)) * len(c_) / sum(map(len, chips))
+    rect(s, x, 6.32, w, 0.45, TEAL2, None, rad=0.5)
+    text(s, x, 6.37, w, 0.35, c_, 12.5, TEAL, True, PP_ALIGN.CENTER)
+    x += w + 0.12
 
 # ---------------------------------------------------------------- 6 detection
 s = slide("What the engine catches, with evidence", "Detection")
-rules = [("SMS / OTP theft", "READ_SMS + RECEIVE_SMS + INTERNET, SMS receiver at priority 999", 30),
+rules = [("SMS / OTP theft", "READ/RECEIVE_SMS + INTERNET, SMS receiver priority 999", 30),
          ("Telegram bot exfiltration", "bot token hidden in code: api.telegram.org/bot…", 25),
          ("Screen takeover", "Accessibility service declared", 25),
          ("Brand impersonation", "“SBI YONO KYC” but package ≠ official SBI app", 25),
          ("Call forwarding", "*21* USSD codes: bank calls go to the scammer", 20),
-         ("Hidden icon / bank targeting / dropper", "no launcher · banking-app IDs · installs a 2nd app", 15)]
+         ("Hidden icon · bank targeting · dropper", "no launcher · banking-app IDs · installs a 2nd app", 15)]
 for i, (h, b, w) in enumerate(rules):
-    y = 1.7 + i * 0.86
-    rect(s, 0.6, y, 6.6, 0.76, CARD, LINE, rad=0.1)
-    rect(s, 0.6, y + 0.12, 0.08, 0.52, RED if w >= 25 else GOLD, None, MSO_SHAPE.RECTANGLE)
-    text(s, 0.85, y + 0.07, 5.1, 0.35, h, 16, INK, True)
-    text(s, 0.85, y + 0.4, 5.3, 0.35, b, 12, MUTED)
-    text(s, 6.25, y + 0.18, 0.8, 0.4, f"+{w}", 17, RED if w >= 25 else RGBColor(0xB4, 0x6A, 0x00), True, PP_ALIGN.RIGHT)
-pic(s, crop("report", (0.12, 0.05, 0.70, 0.80), "report_crop.png"), 7.5, 1.7, w=5.2)
-text(s, 7.5, 6.05, 5.2, 0.9, ["Risk = 0.75 × rule score + 25 × model probability.", "Known-bad hash → 100.  Dangerous ≥ 60,  Suspicious ≥ 25."], 13, INK2, gap=2)
+    y = 1.6 + i * 0.88
+    rect(s, 0.6, y, 5.9, 0.78, CARD, LINE, rad=0.1)
+    rect(s, 0.6, y + 0.12, 0.08, 0.54, RED if w >= 25 else GOLD, None, MSO_SHAPE.RECTANGLE)
+    text(s, 0.85, y + 0.07, 4.6, 0.35, h, 15.5, INK, True)
+    text(s, 0.85, y + 0.41, 4.8, 0.35, b, 11.5, MUTED)
+    text(s, 5.6, y + 0.2, 0.8, 0.4, f"+{w}", 17, RED if w >= 25 else RGBColor(0xB4, 0x6A, 0x00), True, PP_ALIGN.RIGHT)
+pic(s, D / "el_verdict.png", 6.75, 1.6, w=6.0)
+fc = Image.open(D / "el_findings.png"); fc.crop((0, 0, fc.width, 1380)).save(D / "el_findings_top.png")
+pic(s, D / "el_findings_top.png", 6.75, 2.85, h=4.0)
+rect(s, 10.75, 2.81, 2.0, 4.08, DEEP, None, rad=0.06)
+text(s, 10.9, 2.95, 1.75, 0.35, "THIS FILE", 11.5, GOLD, True)
+for i, (a, b) in enumerate((("Rules", "100 × 0.75 = 75"), ("Model", "0.32 × 25 = 8"), ("Risk", "83 / 100"))):
+    text(s, 10.9, 3.35 + i * 0.78, 1.75, 0.3, a, 11.5, RGBColor(0xBF, 0xE0, 0xDA))
+    text(s, 10.9, 3.62 + i * 0.78, 1.75, 0.4, b, 16 if i < 2 else 20, GOLD if i == 2 else WHITE, True)
+text(s, 10.9, 5.75, 1.75, 1.0, ["Dangerous ≥ 60", "Suspicious ≥ 25", "Known bad → 100"], 11.5, RGBColor(0xBF, 0xE0, 0xDA), gap=2)
 
 # ---------------------------------------------------------------- 7 model
 s = slide(f"Trained model: {100 * TE['accuracy']:.1f}% on apps it never saw", "Machine learning")
@@ -262,13 +292,32 @@ card(s, 0.6, 6.0, 12.15, 0.82, "Live, not mock-ups", "Real screenshots of the ru
 
 # ---------------------------------------------------------------- 9 product 2
 s = slide("Built for the people who lose the most", "Prototype")
-pic(s, D / "report_hindi.png", 0.6, 1.6, w=4.6)
-pic(s, D / "warn_sender.png", 5.4, 1.6, w=4.6)
-pic(s, D / "mobile_report.png", 10.25, 1.6, h=4.85)
-text(s, 0.6, 4.6, 4.6, 0.9, [[("Hindi and Marathi  ", {"bold": True, "color": TEAL}), "verdicts and reasons, read aloud for elders."]], 14, INK2)
-text(s, 5.4, 4.6, 4.6, 0.9, [[("Warn the sender  ", {"bold": True, "color": TEAL}), "“your WhatsApp may be hacked”, opens WhatsApp ready to send."]], 14, INK2)
-pic(s, crop("campaigns", (0.085, 0.07, 1.0, 0.5), "camp_crop.png"), 0.6, 5.45, h=1.35)
-text(s, 4.25, 5.5, 5.8, 1.3, [[("Campaign radar  ", {"bold": True, "color": TEAL}), "the wedding-card and PM-Kisan files come from one gang: same Telegram bot, same signing key."]], 14, INK2)
+pic(s, D / "report_hindi.png", 0.6, 1.6, w=3.7)
+pic(s, D / "el_warn_modal.png", 4.55, 1.6, h=2.31)
+pic(s, D / "el_family_modal.png", 7.4, 1.6, h=2.31)
+text(s, 0.6, 4.0, 3.7, 0.7, [[("Hindi & Marathi  ", {"bold": True, "color": TEAL}), "verdicts, read aloud"]], 13.5, INK2)
+text(s, 4.55, 4.0, 2.65, 0.7, [[("Warn the sender  ", {"bold": True, "color": TEAL}), "in their language"]], 13.5, INK2)
+text(s, 7.4, 4.0, 2.7, 0.7, [[("Family circle  ", {"bold": True, "color": TEAL}), "one tap per relative"]], 13.5, INK2)
+pic(s, D / "el_campaign.png", 0.6, 4.85, w=6.4)
+rect(s, 7.25, 4.81, 2.85, 1.68, GOLD2, RGBColor(0xF2, 0xC6, 0x6D), rad=0.08)
+text(s, 7.42, 4.92, 2.55, 1.5, [[("Campaign radar", {"bold": True, "color": TEAL, "size": 15})],
+                                "Wedding card + PM-Kisan: same Telegram bot, same signing key, so one gang."], 12.5, INK2, gap=3)
+mw, mh = pic(s, D / "mobile_report.png", 10.32, 1.6, h=5.25)
+rect(s, 10.5, 6.33, 1.45, 0.38, DEEP, None, rad=0.5)
+text(s, 10.5, 6.37, 1.45, 0.3, "Phone layout", 11.5, WHITE, True, PP_ALIGN.CENTER)
+
+# ---------------------------------------------------------------- 9b walkthrough
+s = slide("A 60-second walkthrough", "Demo flow")
+story = [("landing", "Land on the site"), ("scan", "Drop the APK, no install"), ("report", "Verdict + evidence"),
+         ("report_hindi", "Same answer in Hindi"), ("warn_sender", "Warn the sender"), ("campaigns", "See the whole gang")]
+for i, (img, cap) in enumerate(story):
+    r_, c_ = divmod(i, 3)
+    x, y = 0.6 + c_ * 4.08, 1.6 + r_ * 2.66
+    pic(s, D / f"{img}.png", x, y, w=3.94)
+    rect(s, x + 0.12, y + 1.95, 0.42, 0.42, GOLD, None, MSO_SHAPE.OVAL)
+    text(s, x + 0.12, y + 1.98, 0.42, 0.38, str(i + 1), 14, DEEP, True, PP_ALIGN.CENTER)
+    rect(s, x + 0.6, y + 1.95, 0.25 + 0.115 * len(cap), 0.42, DEEP, None, rad=0.5)
+    text(s, x + 0.6, y + 1.99, 0.25 + 0.115 * len(cap), 0.35, cap, 12.5, WHITE, True, PP_ALIGN.CENTER)
 
 # ---------------------------------------------------------------- 10 testing & safety
 s = slide("Tested end to end, safe by design", "Quality")
@@ -277,9 +326,9 @@ stat(s, 3.65, 1.7, 2.9, 1.9, "25", "browser steps over every button, 0 errors", 
 stat(s, 6.7, 1.7, 2.9, 1.9, "8 / 8", "test APKs get the expected verdict", "4 dangerous · 1 suspicious · 3 low")
 stat(s, 9.75, 1.7, 2.95, 1.9, "<0.1 s", "typical scan time after the model loads", "measured per report")
 card(s, 0.6, 3.85, 6.0, 2.95, "What the tests cover", ["Sign-up and sign-in validation, wrong password, logout", "Upload, non-APK refusal, 80 MB limit, path traversal",
-     "Users cannot read each other’s reports", "Every report action, WhatsApp links, evidence downloads", "Language switch, dark mode, phone width with no sideways scroll"], CARD, LINE, 18, 14.5, accent=TEAL)
+     "Users cannot read each other’s reports", "Every report action, WhatsApp links, evidence downloads", "Language switch, dark mode, phone width with no sideways scroll", "Unknown routes and missing reports handled cleanly"], CARD, LINE, 18, 14.5, accent=TEAL)
 card(s, 6.75, 3.85, 5.95, 2.95, "Safety and privacy", ["The APK is parsed as a ZIP, never executed, never stored", "No malware in the repo: test APKs contain no code and use reserved addresses",
-     "PBKDF2 passwords, HttpOnly cookies, per-user data", "Threat-intel lookups (optional) send only the SHA-256", "Campaign views never show who reported a file"], CARD, LINE, 18, 14.5, accent=GOLD)
+     "PBKDF2 passwords, HttpOnly cookies, per-user data", "Threat-intel lookups (optional) send only the SHA-256", "Campaign views never show who reported a file", "80 MB upload cap; bad files get a clear error"], CARD, LINE, 18, 14.5, accent=GOLD)
 
 # ---------------------------------------------------------------- 11 impact & next
 s = slide("Why it matters, and what comes next", "Impact and roadmap")
@@ -290,25 +339,39 @@ card(s, 6.75, 1.7, 5.95, 2.5, "Real-world fit", ["Works in a browser; installabl
 road = [("Next 1", "Native Android share extension and on-device scan"), ("Next 2", "More languages: Tamil, Bengali, Gujarati, Telugu"),
         ("Next 3", "Retrain on fresh 2025–26 samples with partners (CERT-In, banks)"), ("Next 4", "Campaign feed for police cyber cells and telecoms")]
 for i, (h, b) in enumerate(road):
-    rect(s, 0.6 + i * 3.05, 4.5, 2.9, 2.25, CARD, LINE, rad=0.07)
-    text(s, 0.85 + i * 3.05, 4.65, 2.5, 0.4, h.upper(), 12.5, TEAL, True)
-    text(s, 0.85 + i * 3.05, 5.05, 2.45, 1.6, b, 16, INK, True)
+    rect(s, 0.6 + i * 3.05, 4.45, 2.9, 1.55, CARD, LINE, rad=0.07)
+    text(s, 0.85 + i * 3.05, 4.6, 2.5, 0.4, h.upper(), 12.5, TEAL, True)
+    text(s, 0.85 + i * 3.05, 4.95, 2.5, 1.0, b, 15, INK, True)
+
+rect(s, 0.6, 6.15, 12.15, 0.72, DEEP, None, rad=0.25)
+text(s, 0.6, 6.25, 12.15, 0.5, [[("Goal:  ", {"bold": True, "color": GOLD}), ("a 10-second check before any APK from WhatsApp is installed, in every family, in their language.", {"color": WHITE})]], 16, WHITE, align=PP_ALIGN.CENTER)
 
 # ---------------------------------------------------------------- 12 team & links
 s = slide("Team and links", "Caffeinated Compilers")
 team = [("Devaansh Sharma", "Team lead", "devaanshsharma55@gmail.com", "9372888423"), ("Vaibhav Dohare", "Member", "vaibhavdohare2050@gmail.com", "7020357949"),
         ("Nitin Ramchandra Singh", "Member", "nitinrsingh123@gmail.com", "7498516482")]
 for i, (n, r, e, ph) in enumerate(team):
-    rect(s, 0.6 + i * 4.1, 1.7, 3.9, 2.0, CARD, LINE, rad=0.07)
-    rect(s, 0.85 + i * 4.1, 1.95, 0.7, 0.7, TEAL2, None, MSO_SHAPE.OVAL)
-    text(s, 0.85 + i * 4.1, 2.03, 0.7, 0.55, n[0], 22, TEAL, True, PP_ALIGN.CENTER)
-    text(s, 1.7 + i * 4.1, 1.95, 2.7, 0.4, n, 17, INK, True)
-    text(s, 1.7 + i * 4.1, 2.35, 2.7, 0.35, f"{r} · 3rd year", 13, MUTED)
-    text(s, 0.85 + i * 4.1, 2.85, 3.5, 0.8, [e, ph], 13.5, INK2, gap=2)
-text(s, 0.6, 3.85, 12, 0.4, "Thakur College of Engineering and Technology, Mumbai", 16, INK2, True)
-card(s, 0.6, 4.45, 6.0, 1.45, "GitHub repository", "https://github.com/dev-1067/APK-Kavach", TEAL2, None, 18, 17, bc=TEAL)
-card(s, 6.75, 4.45, 5.95, 1.45, "Demo video", "Link on the Unstop form (Google Drive, 1080p)", GOLD2, None, 18, 17)
-text(s, 0.6, 6.15, 12.1, 0.7, "Run it: python run.py  →  http://127.0.0.1:8300  ·  demo account demo@kavach.app / Kavach@2026  ·  built for The Forge Round 1, reuses no earlier project code.", 13.5, MUTED)
+    rect(s, 0.6 + i * 4.1, 1.6, 3.9, 1.85, CARD, LINE, rad=0.07)
+    rect(s, 0.85 + i * 4.1, 1.83, 0.7, 0.7, TEAL2, None, MSO_SHAPE.OVAL)
+    text(s, 0.85 + i * 4.1, 1.91, 0.7, 0.55, n[0], 22, TEAL, True, PP_ALIGN.CENTER)
+    text(s, 1.7 + i * 4.1, 1.83, 2.7, 0.4, n, 17, INK, True)
+    text(s, 1.7 + i * 4.1, 2.23, 2.7, 0.35, f"{r} · 3rd year", 13, MUTED)
+    text(s, 0.85 + i * 4.1, 2.7, 3.5, 0.7, [e, ph], 13.5, INK2, gap=2)
+rect(s, 0.6, 3.6, 12.15, 0.5, TEAL2, None, rad=0.5)
+text(s, 0.6, 3.66, 12.15, 0.4, "Thakur College of Engineering and Technology, Mumbai  ·  The Forge 2026 by Hoollow  ·  Round 1: Open Innovation in Cybersecurity", 14, TEAL, True, PP_ALIGN.CENTER)
+rect(s, 0.6, 4.3, 6.0, 2.55, CARD, LINE, rad=0.06)
+s.shapes.add_picture(str(D / "qr_github.png"), Inches(0.8), Inches(4.48), Inches(2.2), Inches(2.2))
+text(s, 3.2, 4.5, 3.3, 0.4, "GITHUB REPOSITORY", 12, TEAL, True)
+text(s, 3.2, 4.85, 3.3, 0.7, "github.com/dev-1067/APK-Kavach", 15.5, INK, True)
+text(s, 3.2, 5.55, 3.3, 1.2, ["Code, README, tests, model metrics", "python run.py  →  127.0.0.1:8300", "Demo: demo@kavach.app / Kavach@2026"], 12, INK2, gap=3)
+rect(s, 6.75, 4.3, 6.0, 2.55, DEEP, None, rad=0.06)
+tri = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(7.0), Inches(4.7), Inches(1.6), Inches(1.6))
+tri.fill.solid(); tri.fill.fore_color.rgb = GOLD; tri.line.fill.background()
+pl = s.shapes.add_shape(MSO_SHAPE.ISOSCELES_TRIANGLE, Inches(7.62), Inches(5.17), Inches(0.6), Inches(0.66))
+pl.rotation = 90; pl.fill.solid(); pl.fill.fore_color.rgb = DEEP; pl.line.fill.background()
+text(s, 8.9, 4.5, 3.7, 0.4, "DEMO VIDEO", 12, GOLD, True)
+text(s, 8.9, 4.85, 3.7, 0.7, "2 min 47 s · 1080p", 20, WHITE, True)
+text(s, 8.9, 5.5, 3.7, 1.2, ["English voice-over and subtitles", "Real app, real clicks, inert test files", "Link on the Unstop form (Google Drive)"], 12.5, RGBColor(0xBF, 0xE0, 0xDA), gap=3)
 
-P.save(OUT / "APK_Kavach_TheForge.pptx")
-print("saved", OUT / "APK_Kavach_TheForge.pptx", N[0], "slides")
+P.save(OUT / "APK_Kavach_TheForge_v2.pptx")
+print("saved", OUT / "APK_Kavach_TheForge_v2.pptx", N[0], "slides")
