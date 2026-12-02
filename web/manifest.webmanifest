@@ -1,0 +1,21 @@
+{
+  "name": "APK Kavach",
+  "short_name": "Kavach",
+  "description": "Check an APK file before you install it.",
+  "start_url": "/app#/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0e2b2c",
+  "theme_color": "#0e2b2c",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "files": [{ "name": "apk", "accept": ["application/vnd.android.package-archive", ".apk", "application/octet-stream"] }]
+    }
+  }
+}

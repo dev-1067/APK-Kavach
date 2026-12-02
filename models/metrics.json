@@ -1,0 +1,425 @@
+{
+  "dataset": {
+    "name": "NATICUSdroid (Android Permissions) Dataset",
+    "source": "UCI Machine Learning Repository, id 722",
+    "url": "https://archive.ics.uci.edu/dataset/722/naticusdroid+android+permissions+dataset",
+    "rows": 29332,
+    "distinct_vectors": 7395,
+    "features": 86,
+    "malware": 14700,
+    "benign": 14632
+  },
+  "split": {
+    "method": "grouped by identical permission vector, 70/15/15",
+    "train": 17225,
+    "val": 6954,
+    "test": 5153,
+    "seed": 42
+  },
+  "validation_accuracy": {
+    "logistic_regression": 0.9206212251941329,
+    "random_forest": 0.9571469657750935,
+    "gradient_boosting": 0.9245038826574633,
+    "neural_net": 0.9605982168536095,
+    "ensemble": 0.9634742594190394
+  },
+  "chosen": "ensemble",
+  "test": {
+    "logistic_regression": {
+      "accuracy": 0.9691441878517368,
+      "precision": 0.9798578199052133,
+      "recall": 0.9732274198293616,
+      "f1": 0.9765313653136531,
+      "roc_auc": 0.9922945845967842,
+      "false_positive_rate": 0.03876852907639681,
+      "confusion": {
+        "tn": 1686,
+        "fp": 68,
+        "fn": 91,
+        "tp": 3308
+      },
+      "n": 5153
+    },
+    "random_forest": {
+      "accuracy": 0.967979817581991,
+      "precision": 0.9888149939540508,
+      "recall": 0.9623418652544866,
+      "f1": 0.9753988370359326,
+      "roc_auc": 0.9925096186650915,
+      "false_positive_rate": 0.021094640820980615,
+      "confusion": {
+        "tn": 1717,
+        "fp": 37,
+        "fn": 128,
+        "tp": 3271
+      },
+      "n": 5153
+    },
+    "gradient_boosting": {
+      "accuracy": 0.9703085581214826,
+      "precision": 0.9833234067897558,
+      "recall": 0.9714621947631656,
+      "f1": 0.9773568151546544,
+      "roc_auc": 0.9947044086680535,
+      "false_positive_rate": 0.03192702394526796,
+      "confusion": {
+        "tn": 1698,
+        "fp": 56,
+        "fn": 97,
+        "tp": 3302
+      },
+      "n": 5153
+    },
+    "neural_net": {
+      "accuracy": 0.9701144964098584,
+      "precision": 0.9801716484166914,
+      "recall": 0.9744042365401588,
+      "f1": 0.9772794334611979,
+      "roc_auc": 0.994750115987565,
+      "false_positive_rate": 0.03819840364880274,
+      "confusion": {
+        "tn": 1687,
+        "fp": 67,
+        "fn": 87,
+        "tp": 3312
+      },
+      "n": 5153
+    },
+    "ensemble": {
+      "accuracy": 0.9724432369493499,
+      "precision": 0.9851057491808162,
+      "recall": 0.9729332156516622,
+      "f1": 0.9789816459443458,
+      "roc_auc": 0.9943703678357341,
+      "false_positive_rate": 0.028506271379703536,
+      "confusion": {
+        "tn": 1704,
+        "fp": 50,
+        "fn": 92,
+        "tp": 3307
+      },
+      "n": 5153
+    }
+  },
+  "dedup_cv": {
+    "model": "random_forest",
+    "folds": 5,
+    "rows": 7395,
+    "mean": 0.9515889114266395,
+    "std": 0.005034350363485147,
+    "scores": [
+      0.9459093982420554,
+      0.9479377958079783,
+      0.9499661933739013,
+      0.9601081812035159,
+      0.9540229885057471
+    ]
+  },
+  "mlp_history": [
+    {
+      "epoch": 1,
+      "loss": 0.6560624557876219,
+      "train_acc": 0.5911175616835994,
+      "val_acc": 0.4568593615185505
+    },
+    {
+      "epoch": 2,
+      "loss": 0.5844819184910315,
+      "train_acc": 0.796632801161103,
+      "val_acc": 0.8852459016393442
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5054117579665219,
+      "train_acc": 0.904267053701016,
+      "val_acc": 0.9275237273511648
+    },
+    {
+      "epoch": 4,
+      "loss": 0.4188735043147648,
+      "train_acc": 0.9157619738751814,
+      "val_acc": 0.9431981593327581
+    },
+    {
+      "epoch": 5,
+      "loss": 0.33628935547889466,
+      "train_acc": 0.9231930333817127,
+      "val_acc": 0.9453551912568307
+    },
+    {
+      "epoch": 6,
+      "loss": 0.27314980915854153,
+      "train_acc": 0.9346298984034833,
+      "val_acc": 0.9457865976416451
+    },
+    {
+      "epoch": 7,
+      "loss": 0.22906312437868614,
+      "train_acc": 0.9371843251088534,
+      "val_acc": 0.948662640207075
+    },
+    {
+      "epoch": 8,
+      "loss": 0.19917935535932466,
+      "train_acc": 0.9402612481857765,
+      "val_acc": 0.954989933851021
+    },
+    {
+      "epoch": 9,
+      "loss": 0.17848020718961977,
+      "train_acc": 0.9423512336719884,
+      "val_acc": 0.95585274662065
+    },
+    {
+      "epoch": 10,
+      "loss": 0.16400215325857917,
+      "train_acc": 0.9481567489114658,
+      "val_acc": 0.956715559390279
+    },
+    {
+      "epoch": 11,
+      "loss": 0.15317436751918076,
+      "train_acc": 0.950711175616836,
+      "val_acc": 0.9574345700316365
+    },
+    {
+      "epoch": 12,
+      "loss": 0.14486702325397569,
+      "train_acc": 0.954600870827286,
+      "val_acc": 0.9581535806729939
+    },
+    {
+      "epoch": 13,
+      "loss": 0.13837708315642347,
+      "train_acc": 0.955878084179971,
+      "val_acc": 0.9577221742881795
+    },
+    {
+      "epoch": 14,
+      "loss": 0.1332922000328766,
+      "train_acc": 0.9568650217706821,
+      "val_acc": 0.9585849870578085
+    },
+    {
+      "epoch": 15,
+      "loss": 0.12916760627600357,
+      "train_acc": 0.9582583454281568,
+      "val_acc": 0.9590163934426229
+    },
+    {
+      "epoch": 16,
+      "loss": 0.12580947252445862,
+      "train_acc": 0.9586647314949202,
+      "val_acc": 0.9588725913143514
+    },
+    {
+      "epoch": 17,
+      "loss": 0.1229775634662438,
+      "train_acc": 0.961567489114659,
+      "val_acc": 0.9590163934426229
+    },
+    {
+      "epoch": 18,
+      "loss": 0.12077384979490602,
+      "train_acc": 0.9617416545718432,
+      "val_acc": 0.959303997699166
+    },
+    {
+      "epoch": 19,
+      "loss": 0.1184875695392469,
+      "train_acc": 0.9621480406386067,
+      "val_acc": 0.9594477998274374
+    },
+    {
+      "epoch": 20,
+      "loss": 0.11677032433871756,
+      "train_acc": 0.9617416545718432,
+      "val_acc": 0.9595916019557089
+    },
+    {
+      "epoch": 21,
+      "loss": 0.11522987393009888,
+      "train_acc": 0.9629608127721335,
+      "val_acc": 0.9601668104687949
+    },
+    {
+      "epoch": 22,
+      "loss": 0.11377830550408939,
+      "train_acc": 0.9640638606676343,
+      "val_acc": 0.959879206212252
+    },
+    {
+      "epoch": 23,
+      "loss": 0.11267721764357538,
+      "train_acc": 0.964121915820029,
+      "val_acc": 0.9601668104687949
+    },
+    {
+      "epoch": 24,
+      "loss": 0.11165666817154715,
+      "train_acc": 0.9642380261248186,
+      "val_acc": 0.960454414725338
+    },
+    {
+      "epoch": 25,
+      "loss": 0.11062674639056197,
+      "train_acc": 0.9643541364296081,
+      "val_acc": 0.9224906528616623
+    },
+    {
+      "epoch": 26,
+      "loss": 0.10944640082509184,
+      "train_acc": 0.9635413642960813,
+      "val_acc": 0.9605982168536095
+    },
+    {
+      "epoch": 27,
+      "loss": 0.10859016667578786,
+      "train_acc": 0.9645283018867925,
+      "val_acc": 0.9226344549899339
+    },
+    {
+      "epoch": 28,
+      "loss": 0.10784609217581305,
+      "train_acc": 0.9644702467343976,
+      "val_acc": 0.9222030486051194
+    },
+    {
+      "epoch": 29,
+      "loss": 0.10699439032284482,
+      "train_acc": 0.9641799709724238,
+      "val_acc": 0.960454414725338
+    },
+    {
+      "epoch": 30,
+      "loss": 0.10628068014822083,
+      "train_acc": 0.9640058055152395,
+      "val_acc": 0.9220592464768479
+    },
+    {
+      "epoch": 31,
+      "loss": 0.10563048035263303,
+      "train_acc": 0.9645863570391873,
+      "val_acc": 0.9222030486051194
+    },
+    {
+      "epoch": 32,
+      "loss": 0.10503594751755264,
+      "train_acc": 0.9645863570391873,
+      "val_acc": 0.9222030486051194
+    },
+    {
+      "epoch": 33,
+      "loss": 0.10421735230250281,
+      "train_acc": 0.9636574746008708,
+      "val_acc": 0.9601668104687949
+    },
+    {
+      "epoch": 34,
+      "loss": 0.1036240928848939,
+      "train_acc": 0.9648185776487663,
+      "val_acc": 0.9223468507333908
+    },
+    {
+      "epoch": 35,
+      "loss": 0.10290980422636313,
+      "train_acc": 0.9645863570391873,
+      "val_acc": 0.9219154443485763
+    },
+    {
+      "epoch": 36,
+      "loss": 0.10249502465947874,
+      "train_acc": 0.9679535558780842,
+      "val_acc": 0.9216278400920334
+    },
+    {
+      "epoch": 37,
+      "loss": 0.10193549646774283,
+      "train_acc": 0.9653410740203193,
+      "val_acc": 0.9216278400920334
+    },
+    {
+      "epoch": 38,
+      "loss": 0.10118654661517068,
+      "train_acc": 0.9671407837445574,
+      "val_acc": 0.9217716422203048
+    },
+    {
+      "epoch": 39,
+      "loss": 0.1005784012152139,
+      "train_acc": 0.967489114658926,
+      "val_acc": 0.9216278400920334
+    },
+    {
+      "epoch": 40,
+      "loss": 0.10009404507117214,
+      "train_acc": 0.9653410740203193,
+      "val_acc": 0.9216278400920334
+    }
+  ],
+  "mlp_best_epoch": 26,
+  "top_features": [
+    {
+      "feature": "android.permission.READ_PHONE_STATE",
+      "importance": 0.22258609672524055
+    },
+    {
+      "feature": "com.google.android.c2dm.permission.RECEIVE",
+      "importance": 0.12909275271778062
+    },
+    {
+      "feature": "com.android.launcher.permission.INSTALL_SHORTCUT",
+      "importance": 0.07377357712720516
+    },
+    {
+      "feature": "android.permission.RECEIVE_BOOT_COMPLETED",
+      "importance": 0.06953834759583066
+    },
+    {
+      "feature": "android.permission.ACCESS_COARSE_LOCATION",
+      "importance": 0.05431552075576629
+    },
+    {
+      "feature": "android.permission.ACCESS_FINE_LOCATION",
+      "importance": 0.03869583257084346
+    },
+    {
+      "feature": "android.permission.GET_TASKS",
+      "importance": 0.03039181914285849
+    },
+    {
+      "feature": "android.permission.READ_EXTERNAL_STORAGE",
+      "importance": 0.026889559243924544
+    },
+    {
+      "feature": "com.android.vending.BILLING",
+      "importance": 0.02649483834080734
+    },
+    {
+      "feature": "android.permission.SYSTEM_ALERT_WINDOW",
+      "importance": 0.026063126179235334
+    },
+    {
+      "feature": "android.permission.WAKE_LOCK",
+      "importance": 0.023765890962589367
+    },
+    {
+      "feature": "android.permission.ACCESS_WIFI_STATE",
+      "importance": 0.01918362219137789
+    },
+    {
+      "feature": "android.permission.CAMERA",
+      "importance": 0.017820853286509137
+    },
+    {
+      "feature": "com.google.android.providers.gsf.permission.READ_GSERVICES",
+      "importance": 0.017057419437785534
+    },
+    {
+      "feature": "android.permission.GET_ACCOUNTS",
+      "importance": 0.014688872267939574
+    }
+  ],
+  "trained_at": "2026-12-02 11:43",
+  "seconds": 35.9
+}

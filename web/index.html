@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APK Kavach · Know before you install</title>
+<meta name="description" content="APK Kavach checks Android app files shared on WhatsApp before you install them, and explains the risk in English, Hindi and Marathi.">
+<meta name="theme-color" content="#0e2b2c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script>(function(){try{var t=localStorage.getItem("kv_theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();</script>
+<style>
+  .lp { --max: 1180px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .lnav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .lnav .wrap { display: flex; align-items: center; gap: 22px; height: 68px; }
+  .lnav .logo { color: var(--ink); padding: 0; }
+  .lnav .logo small { color: var(--muted); }
+  .lnav .links { display: flex; gap: 22px; margin-left: 18px; }
+  .lnav .links a { color: var(--ink-2); font-weight: 600; font-size: 14px; }
+  .lnav .grow { flex: 1; }
+  .hero { position: relative; overflow: hidden; padding: 70px 0 80px; background: radial-gradient(60% 70% at 85% 20%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 70%), radial-gradient(50% 60% at 10% 90%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 70%); }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--ink-2); box-shadow: var(--shadow); }
+  .eyebrow b { color: var(--danger); }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; font-weight: 800; letter-spacing: -.035em; margin: 18px 0 16px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(120deg, var(--brand), #c7801f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 18.5px; color: var(--ink-2); max-width: 560px; margin: 0 0 26px; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .trust { display: flex; gap: 18px; margin-top: 26px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+  .trust span { display: inline-flex; gap: 6px; align-items: center; }
+  .trust svg { width: 16px; height: 16px; color: var(--ok); }
+  /* phone mock */
+  .phone { width: 340px; margin: 0 auto; border-radius: 42px; background: #0b1414; padding: 12px; box-shadow: 0 40px 80px rgba(14, 43, 44, .35); position: relative; }
+  .screen { border-radius: 32px; overflow: hidden; background: #ece5dd; height: 600px; display: flex; flex-direction: column; }
+  .wa-top { background: #075e54; color: #fff; padding: 14px 16px; display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 15px; }
+  .wa-top .av { width: 34px; height: 34px; border-radius: 50%; background: #c9a56b; display: grid; place-items: center; font-size: 14px; }
+  .wa-top small { display: block; font-weight: 500; opacity: .8; font-size: 11.5px; }
+  .chat { flex: 1; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; background-image: radial-gradient(rgba(0,0,0,.04) 1px, transparent 1px); background-size: 14px 14px; }
+  .bub { max-width: 82%; padding: 8px 10px; border-radius: 10px; font-size: 13.5px; color: #111; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+  .bub.in { background: #fff; border-top-left-radius: 2px; }
+  .bub.out { background: #dcf8c6; align-self: flex-end; border-top-right-radius: 2px; }
+  .apkfile { display: flex; gap: 10px; align-items: center; background: #f3f3f3; border-radius: 8px; padding: 9px; margin-bottom: 4px; }
+  .apkfile .t { width: 36px; height: 42px; border-radius: 6px; background: #3ddc84; color: #fff; font-size: 10px; font-weight: 800; display: grid; place-items: center; }
+  .apkfile b { font-size: 13px; display: block; }
+  .apkfile small { color: #666; font-size: 11px; }
+  .vcard { background: #fff; border-radius: 14px; padding: 12px; border: 2px solid var(--danger); box-shadow: 0 10px 30px rgba(217, 54, 62, .25); opacity: 0; transform: translateY(14px) scale(.97); animation: pop 0.6s 1.4s forwards; }
+  .vcard .row1 { display: flex; gap: 10px; align-items: center; }
+  .vcard .kavu { width: 40px; height: 40px; }
+  .vcard b { color: var(--danger); font-size: 15px; }
+  .vcard ul { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; color: #333; }
+  .vcard .hi { font-size: 12.5px; color: #555; margin-top: 6px; }
+  .typing { align-self: flex-end; font-size: 11.5px; color: #4a6; background: #fff; padding: 4px 10px; border-radius: 999px; animation: fadeout .3s 1.3s forwards; }
+  @keyframes pop { to { opacity: 1; transform: none; } }
+  @keyframes fadeout { to { opacity: 0; height: 0; padding: 0; } }
+  .hero .floater { position: absolute; }
+  /* stats */
+  .stats { margin-top: -30px; position: relative; z-index: 2; }
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat { padding: 20px; }
+  .stat b { font-size: 30px; font-weight: 800; letter-spacing: -.02em; display: block; }
+  .stat p { margin: 4px 0 8px; color: var(--ink-2); font-size: 14px; }
+  .stat cite { font-style: normal; font-size: 11.5px; color: var(--muted); }
+  section.block { padding: 84px 0; }
+  .kicker { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; color: var(--brand); }
+  .block h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -.025em; margin: 10px 0 12px; }
+  .block .intro { color: var(--ink-2); font-size: 17px; max-width: 700px; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+  .how .card { padding: 24px; position: relative; }
+  .how .n { font-size: 54px; font-weight: 800; color: color-mix(in srgb, var(--gold) 55%, transparent); line-height: 1; }
+  .how h3 { font-size: 19px; margin: 10px 0 6px; }
+  .how p { color: var(--ink-2); margin: 0; }
+  .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+  .feat .card { padding: 22px; }
+  .feat .fi { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); margin-bottom: 12px; }
+  .feat .fi svg { width: 22px; height: 22px; }
+  .feat h3 { font-size: 17px; margin-bottom: 6px; }
+  .feat p { color: var(--ink-2); margin: 0; font-size: 14.5px; }
+  .looks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .looks span { padding: 10px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-weight: 600; font-size: 14px; box-shadow: var(--shadow); }
+  .looks span i { font-style: normal; color: var(--danger); margin-right: 6px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .modelcard { padding: 26px; }
+  .modelcard .big { font-size: 64px; font-weight: 800; letter-spacing: -.04em; color: var(--brand); line-height: 1; }
+  .mrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+  .mrow div { background: var(--soft); border: 1px solid var(--line-2); border-radius: 12px; padding: 12px; }
+  .mrow b { font-size: 22px; display: block; }
+  .mrow small { color: var(--muted); font-weight: 600; font-size: 12px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 16px; list-style: none; display: flex; justify-content: space-between; }
+  .faq summary::after { content: "+"; font-size: 22px; color: var(--brand); line-height: 1; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq p { color: var(--ink-2); margin: 10px 0 0; }
+  .final { border-radius: 26px; padding: 50px; color: #fff; text-align: center; position: relative; overflow: hidden;
+    background: radial-gradient(80% 120% at 90% 0%, #1d7c6f, transparent 60%), radial-gradient(70% 100% at 0% 100%, #a76716, transparent 60%), linear-gradient(120deg, #0b2a2b, #0f4a44); }
+  .final h2 { color: #fff; }
+  .final p { color: #d3e9e4; }
+  footer { padding: 36px 0 50px; color: var(--muted); font-size: 13.5px; }
+  footer .wrap { display: flex; gap: 20px; justify-content: space-between; flex-wrap: wrap; }
+  @media (max-width: 960px) {
+    .hero .wrap, .split { grid-template-columns: 1fr; }
+    .stat-row, .how, .feat { grid-template-columns: 1fr 1fr; }
+    .lnav .links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .stat-row, .how, .feat, .mrow { grid-template-columns: 1fr; }
+    .phone { width: 300px; } .screen { height: 540px; }
+    .final { padding: 32px 20px; }
+    .lnav .wrap { gap: 10px; }
+    .lnav .btn.sm.ghost { display: none; }
+  }
+</style>
+</head>
+<body class="lp">
+<header class="lnav"><div class="wrap">
+  <a class="logo" href="/" style="text-decoration:none"><div class="mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2b1a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><div>APK Kavach<small>Know before you install</small></div></a>
+  <nav class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#model">Model</a><a href="#faq">FAQ</a></nav>
+  <div class="grow"></div>
+  <a class="btn sm ghost" href="/app#/login" data-testid="lp-signin">Sign in</a>
+  <a class="btn sm primary" href="/app#/signup" data-testid="lp-start">Check a file free</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow"><b>●</b> Fake wedding cards, RTO challans and KYC apps are spreading on WhatsApp</span>
+    <h1>Know what an APK will do <em>before you install it.</em></h1>
+    <p class="lead">APK Kavach opens an Android app file safely, without installing or running it, finds the tricks scam apps use to steal OTPs and money, and explains the risk in <b>English, हिंदी or मराठी</b>. Then it helps you warn the sender, your family and 1930.</p>
+    <div class="cta"><a class="btn lg gold" href="/app#/signup" data-testid="hero-start">Check a file now</a><a class="btn lg" href="/app#/login" data-testid="hero-demo">Open the live demo</a></div>
+    <div class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>Never installs or runs the file</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>Results in under a second</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>Model tested on 5,153 unseen apps</span></div>
+  </div>
+  <div>
+    <div class="phone" aria-label="Example: a WhatsApp chat with an APK file and Kavach's warning"><div class="screen">
+      <div class="wa-top"><div class="av">S</div><div>Sunil Mama<small>online</small></div></div>
+      <div class="chat">
+        <div class="bub in">Beta, wedding card for Pinky's shaadi 💐 please open</div>
+        <div class="bub in"><div class="apkfile"><div class="t">APK</div><div><b>Wedding_Invitation.apk</b><small>3.6 KB · Android app</small></div></div>Open and see the card</div>
+        <div class="typing">Shared to APK Kavach…</div>
+        <div class="vcard">
+          <div class="row1"><svg class="kavu" viewBox="0 0 120 120"><path d="M60 10 98 24v30c0 26-16 44-38 52C38 98 22 80 22 54V24z" fill="#f0a530"/><ellipse cx="46" cy="54" rx="5.5" ry="7" fill="#1a2a2a"/><ellipse cx="74" cy="54" rx="5.5" ry="7" fill="#1a2a2a"/><path d="M48 78q12-9 24 0" stroke="#1a2a2a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+            <div><b>Dangerous · risk 99/100</b><div style="font-size:12px;color:#555">Do not install. Delete this file.</div></div></div>
+          <ul><li>Can read your SMS and send them out</li><li>Sends data to a Telegram bot</li><li>Hides its icon after install</li></ul>
+          <div class="hi">ख़तरनाक। इंस्टॉल न करें। यह फ़ाइल हटा दें।</div>
+        </div>
+      </div></div></div>
+  </div>
+</div></section>
+
+<section class="stats"><div class="wrap"><div class="stat-row">
+  <div class="card stat"><b>₹22,495 cr</b><p>reported lost to cyber fraud in India in 2025</p><cite>NCRP data, Rajya Sabha reply, Feb 2026 (as reported in the press)</cite></div>
+  <div class="card stat"><b>17,960</b><p>phones compromised in one Indian APK campaign</p><cite>Group-IB, “CyberDakait” report, 2025</cite></div>
+  <div class="card stat"><b>~18%</b><p>of the money lost was lost by senior citizens, who filed about 4% of complaints</p><cite>NCRP 2025 figures (as reported)</cite></div>
+  <div class="card stat"><b>97.2%</b><p>test accuracy of our permission model on apps it never saw</p><cite>UCI NATICUSdroid, grouped split (see Model)</cite></div>
+</div></div></section>
+
+<section class="block" id="how"><div class="wrap">
+  <div class="kicker">How it works</div><h2>Three steps, before the install button.</h2>
+  <p class="intro">Scam APKs arrive from a contact whose WhatsApp was already hacked, so the message looks trusted. Kavach puts a check between “download” and “install”.</p>
+  <div class="how">
+    <div class="card"><div class="n">01</div><h3>Share the file to Kavach</h3><p>On Android, share the APK from WhatsApp straight to Kavach, or drop it on the website. Nothing is installed.</p></div>
+    <div class="card"><div class="n">02</div><h3>Kavach reads it safely</h3><p>Our own parser reads the manifest, permissions, signing certificate and the strings hidden in the code, then a model trained on 29,332 apps adds its opinion.</p></div>
+    <div class="card"><div class="n">03</div><h3>You get a clear answer</h3><p>A verdict and reasons in your language, read aloud if you want, plus one-tap WhatsApp warnings for the sender and family and an evidence file for 1930.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="features" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="kicker">What Kavach looks for</div><h2>The exact tricks Indian APK gangs use.</h2>
+  <p class="intro">Each finding is explained in plain words, with the evidence, so you can trust the answer instead of a black-box score.</p>
+  <div class="looks"><span><i>●</i>Reads and forwards your SMS / OTPs</span><span><i>●</i>Telegram bot hidden in the code</span><span><i>●</i>Hides its icon after install</span>
+    <span><i>●</i>Accessibility service to control the screen</span><span><i>●</i>Pretends to be SBI, PM-Kisan, RTO…</span><span><i>●</i>Call-forwarding codes like *21*</span>
+    <span><i>●</i>Fake screens over bank apps</span><span><i>●</i>Asks for UPI PIN, CVV, Aadhaar</span><span><i>●</i>Drops a second hidden app</span><span><i>●</i>Lists your banking apps</span></div>
+  <div class="feat">
+    <div class="card"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>Written-from-scratch APK parser</h3><p>Binary manifest, resources, DEX strings, v1/v2/v3 signatures. The file is never executed.</p></div>
+    <div class="card"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Rules plus a trained model</h3><p>Explainable rules for today's campaigns, and an ensemble model tested at 97.2% on unseen apps.</p></div>
+    <div class="card"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg></div><h3>Campaign radar</h3><p>Links reports from many people by Telegram bot, signing key or server, so one gang behind many lures shows up.</p></div>
+    <div class="card"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/></svg></div><h3>Family circle</h3><p>One-tap WhatsApp alerts to parents and grandparents, in their language.</p></div>
+    <div class="card"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>Ready for 1930</h3><p>Download an evidence file with hashes, certificate and indicators to attach to a cybercrime complaint.</p></div>
+    <div class="card"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></div><h3>Speaks your language</h3><p>English, हिंदी and मराठी verdicts, read aloud for people who prefer listening.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="model"><div class="wrap split">
+  <div><div class="kicker">The model, honestly</div><h2>Trained and tested on real apps.</h2>
+    <p class="intro">We trained a random forest, gradient boosting and a neural network on the UCI NATICUSdroid dataset of 29,332 Android apps, and kept an ensemble. The dataset has many apps with identical permissions, so we split by permission pattern: no test app shares its exact permissions with a training app.</p>
+    <p class="intro" style="font-size:15px">The strictest check, with duplicates removed and 5-fold cross-validation, gives 95.2%. The data is from 2010–2019, so the final verdict also relies on rules for newer tricks.</p></div>
+  <div class="card modelcard"><div class="sub">Test accuracy, ensemble, 5,153 unseen apps</div><div class="big" id="acc">97.2%</div>
+    <div class="mrow"><div><b id="pr">98.5%</b><small>Precision</small></div><div><b id="rc">97.3%</b><small>Recall</small></div><div><b id="auc">0.994</b><small>ROC-AUC</small></div></div></div>
+</div></section>
+
+<section class="block faq" id="faq" style="padding-top:0"><div class="wrap" style="max-width:860px">
+  <div class="kicker">FAQ</div><h2>Questions</h2>
+  <details><summary>Does Kavach install or open the app?</summary><p>No. It reads the APK as a ZIP archive: the manifest, the signing certificate and the text strings inside the code. Nothing is executed.</p></details>
+  <details><summary>Isn't Google Play Protect enough?</summary><p>Play Protect works after you decide to install and does not explain why. Kavach is a check before that decision, explains in your language, and helps you warn the sender, family and 1930. Use both.</p></details>
+  <details><summary>What do you store?</summary><p>The report (hashes, app name, findings) for your history. The APK itself is not kept. Optional hash lookups to MalwareBazaar or VirusTotal send only the file's SHA-256, never the file.</p></details>
+  <details><summary>Are the test samples real malware?</summary><p>No. They are harmless files we built with no code at all. They copy the permissions and hidden strings described in public reports on 2025 Indian campaigns, using reserved test addresses, so you can try Kavach safely.</p></details>
+  <details><summary>Can it be wrong?</summary><p>Yes. A clean result means no known red flags, not a guarantee. That is why the verdict for low-risk files still says to install apps only from the Play Store.</p></details>
+</div></section>
+
+<section class="block" style="padding-top:0"><div class="wrap"><div class="final">
+  <h2>That APK can wait ten seconds.</h2><p>Check it with Kavach first, then decide.</p>
+  <a class="btn lg gold" href="/app#/signup" data-testid="final-start">Create a free account</a>
+</div></div></section>
+
+<footer><div class="wrap"><div>© 2026 APK Kavach · Team Caffeinated Compilers · Built for The Forge (Hoollow)</div>
+  <div>Lost money? Call <b>1930</b> or visit <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></div></div></footer>
+<script>
+  fetch("/api/model").then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+    if (!m) return; var t = m.test[m.chosen], p = function (x) { return (100 * x).toFixed(1) + "%"; };
+    document.getElementById("acc").textContent = p(t.accuracy); document.getElementById("pr").textContent = p(t.precision);
+    document.getElementById("rc").textContent = p(t.recall); document.getElementById("auc").textContent = t.roc_auc.toFixed(3);
+  }).catch(function () {});
+</script>
+</body>
+</html>

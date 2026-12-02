@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; background: #fff; color: #14201f; }
+  .c { width: 1600px; height: 900px; position: relative; padding: 46px 56px; box-sizing: border-box;
+       background: radial-gradient(50% 60% at 95% 0%, #fff1d9, transparent 70%), radial-gradient(40% 50% at 0% 100%, #e3f2ef, transparent 70%), #fbfaf7; }
+  h1 { margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -.02em; }
+  h1 span { color: #0f6b5f; }
+  .sub { color: #5d6b69; font-size: 18px; margin-top: 4px; }
+  .lane { position: absolute; border-radius: 22px; padding: 18px; box-sizing: border-box; }
+  .lane h3 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .14em; color: #6b7876; }
+  .box { background: #fff; border: 1.5px solid #e2ded5; border-radius: 16px; padding: 14px 16px; box-shadow: 0 6px 20px rgba(14,43,44,.07); margin-bottom: 12px; }
+  .box b { display: block; font-size: 18px; }
+  .box small { color: #5d6b69; font-size: 14px; display: block; margin-top: 3px; line-height: 1.35; }
+  .box.dark { background: linear-gradient(135deg, #0e2b2c, #13453f); color: #fff; border-color: transparent; }
+  .box.dark small { color: #bfe0da; }
+  .box.gold { background: linear-gradient(135deg, #fff3db, #ffe6b8); border-color: #f2c66d; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #e3f2ef; color: #0f6b5f; margin: 6px 6px 0 0; }
+  .tag.r { background: #fdecec; color: #c62f36; }
+  svg.arrows { position: absolute; inset: 0; pointer-events: none; }
+  .num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f0a530; color: #2b1a00; font-weight: 800; font-size: 13px; margin-right: 8px; vertical-align: 2px; }
+</style></head>
+<body><div class="c">
+  <h1>APK Kavach <span>architecture</span></h1>
+  <div class="sub">The APK is only read as a ZIP archive. Nothing is installed or executed.</div>
+
+  <div class="lane" style="left:56px;top:150px;width:300px;">
+    <h3>Input</h3>
+    <div class="box"><b>WhatsApp share</b><small>Installed web app (PWA) appears in Android's Share menu: POST /share</small></div>
+    <div class="box"><b>Web upload</b><small>Drag and drop, up to 80 MB</small></div>
+    <div class="box"><b>Test samples</b><small>8 inert APKs with no code that copy 2025 campaign patterns</small></div>
+  </div>
+
+  <div class="lane" style="left:420px;top:150px;width:470px;background:rgba(15,107,95,.06);border:1.5px dashed #9cc9c0;">
+    <h3>Static analysis engine (our code)</h3>
+    <div class="box dark"><b><span class="num">1</span>APK reader</b><small>Binary AndroidManifest (AXML) · resources.arsc labels · DEX string tables · v1 JAR + v2/v3 signing-block certificates</small></div>
+    <div class="box"><b><span class="num">2</span>24 risk rules</b><small>SMS/OTP theft · Accessibility · hidden icon · Telegram bot · *21* call forwarding · brand impersonation · bank-app targeting · dropper · overlay</small>
+      <span class="tag r">reasons in EN · HI · MR</span></div>
+    <div class="box"><b><span class="num">3</span>Trained permission model</b><small>Ensemble of random forest, gradient boosting and neural net · 29,332 apps (UCI NATICUSdroid) · 97.2% on unseen apps</small></div>
+    <div class="box gold"><b><span class="num">4</span>Verdict</b><small>Risk = 0.75 × rules + 25 × model · known-bad hash forces 100 · Dangerous ≥ 60 · Suspicious ≥ 25</small></div>
+  </div>
+
+  <div class="lane" style="left:950px;top:150px;width:290px;">
+    <h3>Backend</h3>
+    <div class="box"><b>FastAPI</b><small>Accounts (PBKDF2, HttpOnly cookie) · scans · actions · family · evidence</small></div>
+    <div class="box"><b>SQLite</b><small>Reports and hashes only. The APK itself is not stored.</small></div>
+    <div class="box"><b>Campaign radar</b><small>Union-find over Telegram bot, signing key, server and hash links reports from different people</small></div>
+    <div class="box"><b>Optional intel</b><small>MalwareBazaar / VirusTotal by SHA-256 only, when keys are set</small></div>
+  </div>
+
+  <div class="lane" style="left:1300px;top:150px;width:250px;">
+    <h3>Outcomes</h3>
+    <div class="box"><b>Plain-language report</b><small>Read aloud in English, Hindi or Marathi</small></div>
+    <div class="box"><b>Warn the sender</b><small>Pre-written WhatsApp message (wa.me link)</small></div>
+    <div class="box"><b>Family circle</b><small>One tap per relative</small></div>
+    <div class="box"><b>1930 evidence</b><small>.txt / .json with hashes, certificate, indicators</small></div>
+  </div>
+
+  <svg class="arrows" viewBox="0 0 1600 900"><defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c7801f"/></marker></defs>
+    <g stroke="#c7801f" stroke-width="3" fill="none" marker-end="url(#a)">
+      <path d="M358 330 L414 330"/><path d="M892 330 L944 330"/><path d="M1242 330 L1294 330"/>
+    </g></svg>
+
+  <div style="position:absolute;left:56px;bottom:40px;right:56px;display:flex;gap:14px;">
+    <div class="box" style="flex:1;margin:0"><b style="font-size:16px">Tested</b><small>34 API and engine tests · 25-step real-browser click-through with 0 console errors</small></div>
+    <div class="box" style="flex:1;margin:0"><b style="font-size:16px">Front end</b><small>Hand-written HTML/CSS/JS, no framework · dark mode · works at phone width</small></div>
+    <div class="box" style="flex:1;margin:0"><b style="font-size:16px">Safety</b><small>No malware in the repo · test indicators use reserved ranges (203.0.113.0/24, .example)</small></div>
+  </div>
+</div></body></html>
