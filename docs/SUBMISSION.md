@@ -31,8 +31,8 @@ https://github.com/dev-1067/APK-Kavach
 
 ## Demo link
 
-(paste the Google Drive link to `APK_Kavach_Demo_1080p.mp4`, shared as "Anyone with the link")
+https://drive.google.com/file/d/1cjotv9N-IWDgBTTp0pxjBCp9nW5RbZXU/view?usp=sharing
 
 ## PPT upload
 
-`APK_Kavach_TheForge.pptx` (a PDF copy is in the same folder)
+`APK_Kavach_TheForge_v2.pptx` (a PDF copy is in the same folder)

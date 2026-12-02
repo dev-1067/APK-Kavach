@@ -21,6 +21,8 @@ PAPER, CARD, LINE = RGBColor(0xFB, 0xFA, 0xF7), RGBColor(0xFF, 0xFF, 0xFF), RGBC
 TEAL, TEAL2, DEEP = RGBColor(0x0F, 0x6B, 0x5F), RGBColor(0xE3, 0xF2, 0xEF), RGBColor(0x0E, 0x2B, 0x2C)
 GOLD, GOLD2, RED, RED2 = RGBColor(0xF0, 0xA5, 0x30), RGBColor(0xFF, 0xF3, 0xDB), RGBColor(0xD9, 0x36, 0x3E), RGBColor(0xFD, 0xEC, 0xEC)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+VIDEO = "https://drive.google.com/file/d/1cjotv9N-IWDgBTTp0pxjBCp9nW5RbZXU/view?usp=sharing"
+REPO = "https://github.com/dev-1067/APK-Kavach"
 F, FB, FH = "Segoe UI", "Segoe UI Semibold", "Nirmala UI"
 
 P = Presentation()
@@ -362,16 +364,17 @@ text(s, 0.6, 3.66, 12.15, 0.4, "Thakur College of Engineering and Technology, Mu
 rect(s, 0.6, 4.3, 6.0, 2.55, CARD, LINE, rad=0.06)
 s.shapes.add_picture(str(D / "qr_github.png"), Inches(0.8), Inches(4.48), Inches(2.2), Inches(2.2))
 text(s, 3.2, 4.5, 3.3, 0.4, "GITHUB REPOSITORY", 12, TEAL, True)
-text(s, 3.2, 4.85, 3.3, 0.7, "github.com/dev-1067/APK-Kavach", 15.5, INK, True)
+gt = text(s, 3.2, 4.85, 3.3, 0.7, "github.com/dev-1067/APK-Kavach", 15.5, INK, True)
+gt.click_action.hyperlink.address = REPO
 text(s, 3.2, 5.55, 3.3, 1.2, ["Code, README, tests, model metrics", "python run.py  →  127.0.0.1:8300", "Demo: demo@kavach.app / Kavach@2026"], 12, INK2, gap=3)
 rect(s, 6.75, 4.3, 6.0, 2.55, DEEP, None, rad=0.06)
-tri = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(7.0), Inches(4.7), Inches(1.6), Inches(1.6))
-tri.fill.solid(); tri.fill.fore_color.rgb = GOLD; tri.line.fill.background()
-pl = s.shapes.add_shape(MSO_SHAPE.ISOSCELES_TRIANGLE, Inches(7.62), Inches(5.17), Inches(0.6), Inches(0.66))
-pl.rotation = 90; pl.fill.solid(); pl.fill.fore_color.rgb = DEEP; pl.line.fill.background()
-text(s, 8.9, 4.5, 3.7, 0.4, "DEMO VIDEO", 12, GOLD, True)
-text(s, 8.9, 4.85, 3.7, 0.7, "2 min 47 s · 1080p", 20, WHITE, True)
-text(s, 8.9, 5.5, 3.7, 1.2, ["English voice-over and subtitles", "Real app, real clicks, inert test files", "Link on the Unstop form (Google Drive)"], 12.5, RGBColor(0xBF, 0xE0, 0xDA), gap=3)
+rect(s, 6.93, 4.48, 2.2, 2.2, WHITE, None, rad=0.04)
+s.shapes.add_picture(str(D / "qr_video.png"), Inches(6.98), Inches(4.53), Inches(2.1), Inches(2.1))
+text(s, 9.35, 4.5, 3.3, 0.4, "DEMO VIDEO  ·  SCAN TO WATCH", 12, GOLD, True)
+text(s, 9.35, 4.85, 3.3, 0.7, "2 min 47 s · 1080p", 20, WHITE, True)
+vt = text(s, 9.35, 5.42, 3.3, 0.5, "Watch on Google Drive ▸", 14, GOLD, True)
+vt.click_action.hyperlink.address = VIDEO
+text(s, 9.35, 5.9, 3.3, 0.9, ["English voice-over and subtitles", "Real app, real clicks, inert test files"], 12, RGBColor(0xBF, 0xE0, 0xDA), gap=2)
 
 P.save(OUT / "APK_Kavach_TheForge_v2.pptx")
 print("saved", OUT / "APK_Kavach_TheForge_v2.pptx", N[0], "slides")

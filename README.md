@@ -2,6 +2,8 @@
 
 **The Forge 2026 (Hoollow) · Round 1: Open Innovation in Cybersecurity · Team Caffeinated Compilers**
 
+▶ **Demo video (2:47, 1080p):** https://drive.google.com/file/d/1cjotv9N-IWDgBTTp0pxjBCp9nW5RbZXU/view?usp=sharing
+
 Scam gangs in India hijack a WhatsApp account, then send its contacts an Android app file disguised as a **wedding invitation, RTO e-challan, bank KYC update or PM-Kisan status check**. Once installed, the app reads SMS OTPs, hides its icon and forwards everything to a Telegram bot. Because the file comes from a known contact, people trust it.
 
 APK Kavach puts a check between *download* and *install*:
